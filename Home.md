@@ -1,25 +1,26 @@
-# 1) Open new terminal in the folder that will contain the project
-# 2) Clone this GITHUB repository
+# INSTALLATION STEPS
+## 1) Open new terminal in the folder that will contain the project
+## 2) Clone this GITHUB repository
 git clone https://github.com/NardiE/VAST2019.git
-# 3) Go to the Vue.js project directory
+## 3) Go to the Vue.js project directory
 cd VAST2019
-# 4) Install Vue.js modules
+## 4) Install Vue.js modules
 npm install
-# 5) Go to the Express.js project directory
+## 5) Go to the Express.js project directory
 cd .\vast-express\
-# 6) Install Express.js modules
+## 6) Install Express.js modules
 npm install
-# 7) Go Express.js data directory
+## 7) Go Express.js data directory
 mkdir data
-# 8) Download VAST Challenge 2019 MC-2 data and extract these
-# 9) Copy file ‘StaticSensorLocations.csv’ to data folder
-# 10) Copy file ‘StaticSensorReadings.csv’ to data folder
-# 11) Copy file ‘MobileSensorReadings.csv’ to data folder
-# 12) Download SQLite from https://www.sqlite.org/2020/sqlite-tools-win32-x86-3320100.zip
-# 12) Copy all extracted file in data folder, the data folter should appears like this: 
-# 13) Open SQLite 
+## 8) Download VAST Challenge 2019 MC-2 data and extract these
+## 9) Copy file ‘StaticSensorLocations.csv’ to data folder
+## 10) Copy file ‘StaticSensorReadings.csv’ to data folder
+## 11) Copy file ‘MobileSensorReadings.csv’ to data folder
+## 12) Download SQLite from https://www.sqlite.org/2020/sqlite-tools-win32-x86-3320100.zip
+## 13) Copy all extracted file in data folder, the data folter should appears like this: 
+## 14) Open SQLite 
 ./sqlite3 vast.db
-# 14) Execute these following steps.
+## 15) Execute these following steps.
 drop table if EXISTS MobileSensorReadings;
 drop table if EXISTS StaticSensorLocations;
 drop table if EXISTS StaticSensorReadings;
@@ -74,13 +75,13 @@ FROM features feat
 group by feat.SensorId, strftime('%Y-%m-%d %H', feat.Timestamp) || ':00:00'
 order by Timestamp, SensorType desc, SensorId;
 .q
-# 14) From data folder launch a new terminal
+## 16) From data folder launch a new terminal
 start cmd.exe
-# 15) From new terminal launch Vue.js server executing these following steps:
+## 17) From new terminal launch Vue.js server executing these following steps:
 cd ..
 cd ..
 npm run serve
-# 16) From old terminal launch the Express.js server executing these following steps:
+## 18) From old terminal launch the Express.js server executing these following steps:
 cd ..
 node server.js
-17) Open a Browser and go to http://localhost:8080
+## 19) Open a Browser and go to http://localhost:8080
